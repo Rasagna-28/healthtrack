@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealthTrack - Patient Symptom Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>HealthTrack</h1>
+        <p class="tagline">Log how you feel today. Share the pattern with your care team.</p>
+      </div>
+      <form id="patient-form" class="patient" novalidate>
+        <label for="patient-id">Patient ID</label>
+        <div class="patient-row">
+          <input id="patient-id" name="patient_id" type="text" autocomplete="off"
+                 maxlength="64" placeholder="e.g. P001" required>
+          <button type="submit" class="btn secondary">Load my logs</button>
+        </div>
+        <p id="patient-error" class="field-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel log-panel" aria-labelledby="log-heading">
+      <h2 id="log-heading">Log a symptom</h2>
+      <form id="symptom-form" novalidate>
+        <div class="field">
+          <label for="description">What are you feeling?</label>
+          <textarea id="description" name="description" rows="4" maxlength="500"
+                    placeholder="e.g. Throbbing headache behind the eyes" required
+                    aria-describedby="description-error description-count"></textarea>
+          <div class="field-foot">
+            <p id="description-error" class="field-error" role="alert" hidden></p>
+            <p id="description-count" class="count">0 / 500</p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>How severe is it?</legend>
+          <div id="severity-scale" class="scale" role="radiogroup" aria-describedby="severity-error"></div>
+          <div class="scale-ends"><span>1 Barely noticeable</span><span>10 Unbearable</span></div>
+          <p id="severity-error" class="field-error" role="alert" hidden></p>
+        </fieldset>
+
+        <button type="submit" id="save-btn" class="btn primary">Save symptom</button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="results">
+      <section class="panel" aria-labelledby="trend-heading">
+        <h2 id="trend-heading">Severity over time</h2>
+        <div id="chart" class="chart"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="table-heading">
+        <div class="table-head">
+          <h2 id="table-heading">Logged symptoms</h2>
+          <label class="sort">Sort by time
+            <select id="sort-order">
+              <option value="asc">Oldest first</option>
+              <option value="desc">Newest first</option>
+            </select>
+          </label>
+        </div>
+        <p id="table-status" class="status" role="status" aria-live="polite"></p>
+        <div class="table-scroll">
+          <table id="log-table" hidden>
+            <thead>
+              <tr><th scope="col">When</th><th scope="col">Symptom</th><th scope="col">Severity</th></tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
