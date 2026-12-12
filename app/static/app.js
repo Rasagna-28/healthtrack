@@ -210,6 +210,15 @@ async function loadLogs() {
 els.patientForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const id = els.patientId.value.trim();
+    if (!id) {
+    showFieldError(els.patientId, els.patientError, "Enter your patient ID first, for example P001.");
+    return;
+  }
+  if (!PATIENT_ID_RE.test(id)) {
+    showFieldError(els.patientId, els.patientError,
+      "Use 1-64 letters, numbers, dots, dashes or underscores. Spaces are not allowed.");
+    return;
+  }
   if (!PATIENT_ID_RE.test(id)) {
     showFieldError(els.patientId, els.patientError,
       "Use 1-64 letters, numbers, dots, dashes or underscores. Spaces are not allowed.");
@@ -298,3 +307,4 @@ try {
     loadLogs();
   }
 } catch (_) { /* ignore */ }
+if (!currentPatient) setStatus(els.tableStatus, "Enter your patient ID above to see your logs.");
